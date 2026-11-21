@@ -76,4 +76,4 @@ Projet académique en cours de développement.
 
 ## Auteurs
 
-Étudiants — EMSI, filière 4IIR.
+BOUSWIR Youness & KHARAS Nouamane — EMSI, filière 4IIR.

@@ -1,72 +1,81 @@
 
 package ma.emsi.carbone.service;
 
-import ma.emsi.carbone.dao.ActiviteDAO;
-import ma.emsi.carbone.dao.RapportDAO;
-import ma.emsi.carbone.model.Activite;
 import ma.emsi.carbone.model.Rapport;
+import ma.emsi.carbone.model.Utilisateur;
+import ma.emsi.carbone.repository.ActiviteRepository;
+import ma.emsi.carbone.repository.JpaExecutor;
+import ma.emsi.carbone.repository.RapportRepository;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 public class RapportService {
 
-    private final ActiviteDAO activiteDAO;
-    private final RapportDAO rapportDAO;
+    private final ActiviteRepository activiteRepository;
+    private final RapportRepository rapportRepository;
 
     public RapportService() {
-        this.activiteDAO = new ActiviteDAO();
-        this.rapportDAO = new RapportDAO();
+        this.activiteRepository = new ActiviteRepository();
+        this.rapportRepository = new RapportRepository();
     }
 
     public Rapport genererRapport(
             int idUtilisateur,
             LocalDate debut,
-            LocalDate fin
-    ) throws Exception {
+            LocalDate fin) {
 
         if (idUtilisateur <= 0) {
-            throw new ValidationException("Invalid user ID.");
+            throw new ValidationException("Identifiant utilisateur invalide.");
         }
 
-        if (debut == null || fin == null || fin.isBefore(debut)) {
-            throw new ValidationException("Invalid report period.");
+        if (debut == null || fin == null) {
+            throw new ValidationException(
+                    "Les dates de début et de fin sont obligatoires."
+            );
         }
 
-        List<Activite> activites =
-                activiteDAO.findByUtilisateurEtPeriode(
-                        idUtilisateur,
-                        debut,
-                        fin
-                );
+        if (fin.isBefore(debut)) {
+            throw new ValidationException(
+                    "La date de fin doit être postérieure à la date de début."
+            );
+        }
 
-        BigDecimal totalEmissions = BigDecimal.ZERO;
+        return JpaExecutor.inTransaction(em -> {
 
-        for (Activite activite : activites) {
-            if (activite.getEmissionsCo2e() != null) {
-                totalEmissions = totalEmissions.add(
-                        activite.getEmissionsCo2e()
-                );
+            Utilisateur utilisateur = em.find(
+                    Utilisateur.class,
+                    idUtilisateur
+            );
+
+            if (utilisateur == null) {
+                throw new ValidationException("Utilisateur introuvable.");
             }
-        }
 
-        totalEmissions = totalEmissions.setScale(
-                4,
-                java.math.RoundingMode.HALF_UP
-        );
+            BigDecimal totalEmissions =
+                    activiteRepository.sumEmissionsByUtilisateurEtPeriode(
+                            em,
+                            idUtilisateur,
+                            debut,
+                            fin
+                    );
 
-        String periode = debut + " au " + fin;
+            if (totalEmissions == null) {
+                totalEmissions = BigDecimal.ZERO;
+            }
 
-        Rapport rapport = new Rapport(
-                0,
-                periode,
-                totalEmissions,
-                LocalDateTime.now(),
-                idUtilisateur
-        );
+            totalEmissions = totalEmissions.setScale(
+                    4,
+                    RoundingMode.HALF_UP
+            );
 
-        return rapportDAO.save(rapport);
+            Rapport rapport = new Rapport();
+            rapport.setPeriode(debut + " au " + fin);
+            rapport.setTotalEmissions(totalEmissions);
+            rapport.setUtilisateur(utilisateur);
+
+            return rapportRepository.save(em, rapport);
+        });
     }
 }

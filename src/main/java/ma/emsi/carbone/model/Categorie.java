@@ -1,45 +1,25 @@
-
 package ma.emsi.carbone.model;
 
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "categorie")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Categorie {
 
-    private int idCategorie;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_categorie")
+    private Integer idCategorie;
+
+    @Column(name = "nom_categorie", nullable = false, length = 50, unique = true)
     private String nomCategorie;
+
+    @Column(name = "description", length = 255)
     private String description;
-
-    // Empty constructor
-    public Categorie() {
-    }
-
-    // Constructor
-    public Categorie(int idCategorie, String nomCategorie, String description) {
-        this.idCategorie = idCategorie;
-        this.nomCategorie = nomCategorie;
-        this.description = description;
-    }
-
-    // Getters and Setters
-    public int getIdCategorie() {
-        return idCategorie;
-    }
-
-    public void setIdCategorie(int idCategorie) {
-        this.idCategorie = idCategorie;
-    }
-
-    public String getNomCategorie() {
-        return nomCategorie;
-    }
-
-    public void setNomCategorie(String nomCategorie) {
-        this.nomCategorie = nomCategorie;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
 }

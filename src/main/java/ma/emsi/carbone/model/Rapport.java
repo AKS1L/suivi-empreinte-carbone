@@ -1,46 +1,46 @@
-
 package ma.emsi.carbone.model;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "rapport")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Rapport {
 
-    private int idRapport;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_rapport")
+    private Integer idRapport;
+
+    @Column(name = "periode", nullable = false, length = 30)
     private String periode;
-    private BigDecimal totalEmissions;
+
+    @Column(name = "total_emissions", nullable = false, precision = 14, scale = 4)
+    private BigDecimal totalEmissions = BigDecimal.ZERO;
+
+    @Column(name = "date_generation", nullable = false, updatable = false)
     private LocalDateTime dateGeneration;
-    private int idUtilisateur;
 
-    public Rapport() {}
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_utilisateur", nullable = false)
+    private Utilisateur utilisateur;
 
-    public Rapport(int idRapport, String periode, BigDecimal totalEmissions,
-                   LocalDateTime dateGeneration, int idUtilisateur) {
-        this.idRapport = idRapport;
-        this.periode = periode;
-        this.totalEmissions = totalEmissions;
-        this.dateGeneration = dateGeneration;
-        this.idUtilisateur = idUtilisateur;
-    }
+    @PrePersist
+    protected void onCreate() {
+        if (dateGeneration == null) {
+            dateGeneration = LocalDateTime.now();
+        }
 
-    public int getIdRapport() { return idRapport; }
-    public void setIdRapport(int idRapport) { this.idRapport = idRapport; }
-
-    public String getPeriode() { return periode; }
-    public void setPeriode(String periode) { this.periode = periode; }
-
-    public BigDecimal getTotalEmissions() { return totalEmissions; }
-    public void setTotalEmissions(BigDecimal totalEmissions) {
-        this.totalEmissions = totalEmissions;
-    }
-
-    public LocalDateTime getDateGeneration() { return dateGeneration; }
-    public void setDateGeneration(LocalDateTime dateGeneration) {
-        this.dateGeneration = dateGeneration;
-    }
-
-    public int getIdUtilisateur() { return idUtilisateur; }
-    public void setIdUtilisateur(int idUtilisateur) {
-        this.idUtilisateur = idUtilisateur;
+        if (totalEmissions == null) {
+            totalEmissions = BigDecimal.ZERO;
+        }
     }
 }

@@ -1,45 +1,25 @@
-
 package ma.emsi.carbone.model;
 
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "role")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Role {
 
-    private int idRole;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_role")
+    private Integer idRole;
+
+    @Column(name = "nom_role", nullable = false, length = 30, unique = true)
     private String nomRole;
+
+    @Column(name = "description", length = 255)
     private String description;
-
-    // Empty constructor
-    public Role() {
-    }
-
-    // Constructor
-    public Role(int idRole, String nomRole, String description) {
-        this.idRole = idRole;
-        this.nomRole = nomRole;
-        this.description = description;
-    }
-
-    // Getters and Setters
-    public int getIdRole() {
-        return idRole;
-    }
-
-    public void setIdRole(int idRole) {
-        this.idRole = idRole;
-    }
-
-    public String getNomRole() {
-        return nomRole;
-    }
-
-    public void setNomRole(String nomRole) {
-        this.nomRole = nomRole;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
 }

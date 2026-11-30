@@ -1,104 +1,95 @@
 
 package ma.emsi.carbone.service;
 
-import ma.emsi.carbone.dao.RoleDAO;
-import ma.emsi.carbone.dao.UtilisateurDAO;
 import ma.emsi.carbone.model.Role;
 import ma.emsi.carbone.model.Utilisateur;
+import ma.emsi.carbone.repository.JpaExecutor;
+import ma.emsi.carbone.repository.RoleRepository;
+import ma.emsi.carbone.repository.UtilisateurRepository;
 import org.mindrot.jbcrypt.BCrypt;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 public class AuthentificationService {
 
-    private final UtilisateurDAO utilisateurDAO;
-    private final RoleDAO roleDAO;
+    private final UtilisateurRepository utilisateurRepository;
+    private final RoleRepository roleRepository;
 
     public AuthentificationService() {
-        this.utilisateurDAO = new UtilisateurDAO();
-        this.roleDAO = new RoleDAO();
+        this.utilisateurRepository = new UtilisateurRepository();
+        this.roleRepository = new RoleRepository();
     }
 
-    public Utilisateur inscrire(
-            String nom,
-            String email,
-            String motDePasse
-    ) throws Exception {
+    public Utilisateur inscrire(String nom, String email, String motDePasse) {
 
         if (nom == null || nom.isBlank()) {
-            throw new ValidationException("Name is required.");
+            throw new ValidationException("Le nom est obligatoire.");
         }
 
-        if (email == null || email.isBlank()
-                || !email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-            throw new ValidationException("Invalid email address.");
+        if (email == null ||
+                !email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+            throw new ValidationException("Adresse email invalide.");
         }
 
         if (motDePasse == null || motDePasse.length() < 8) {
             throw new ValidationException(
-                    "Password must contain at least 8 characters."
+                    "Le mot de passe doit contenir au moins 8 caractères."
             );
         }
 
         String emailNormalise = email.trim().toLowerCase();
 
-        if (utilisateurDAO.findByEmail(emailNormalise).isPresent()) {
-            throw new ValidationException(
-                    "This email address is already registered."
-            );
-        }
+        return JpaExecutor.inTransaction(em -> {
 
-        Role roleUser = roleDAO.findAll()
-                .stream()
-                .filter(role -> "USER".equalsIgnoreCase(role.getNomRole()))
-                .findFirst()
-                .orElseThrow(() -> new ValidationException(
-                        "Default USER role was not found."
-                ));
+            if (utilisateurRepository.findByEmail(em, emailNormalise).isPresent()) {
+                throw new ValidationException(
+                        "Cette adresse email est déjà utilisée."
+                );
+            }
 
-        String motDePasseHash = BCrypt.hashpw(
-                motDePasse,
-                BCrypt.gensalt(12)
-        );
+            Role role = roleRepository.findByNomRole(em, "USER")
+                    .orElseThrow(() -> new ValidationException(
+                            "Le rôle USER n'existe pas dans la base de données."
+                    ));
 
-        Utilisateur utilisateur = new Utilisateur(
-                0,
-                nom.trim(),
-                emailNormalise,
-                motDePasseHash,
-                LocalDateTime.now(),
-                roleUser.getIdRole()
-        );
+            Utilisateur utilisateur = new Utilisateur();
+            utilisateur.setNom(nom.trim());
+            utilisateur.setEmail(emailNormalise);
+            utilisateur.setMotDePasse(BCrypt.hashpw(
+                    motDePasse,
+                    BCrypt.gensalt(12)
+            ));
+            utilisateur.setRole(role);
 
-        return utilisateurDAO.save(utilisateur);
+            return utilisateurRepository.save(em, utilisateur);
+        });
     }
 
-    public Optional<Utilisateur> connecter(
-            String email,
-            String motDePasse
-    ) throws Exception {
+    public Optional<Utilisateur> connecter(String email, String motDePasse) {
 
-        if (email == null || motDePasse == null) {
+        if (email == null || email.isBlank()
+                || motDePasse == null || motDePasse.isBlank()) {
             return Optional.empty();
         }
 
-        Optional<Utilisateur> resultat =
-                utilisateurDAO.findByEmail(email.trim().toLowerCase());
+        String emailNormalise = email.trim().toLowerCase();
 
-        if (resultat.isEmpty()) {
-            return Optional.empty();
-        }
+        return JpaExecutor.execute(em -> {
 
-        Utilisateur utilisateur = resultat.get();
+            Optional<Utilisateur> utilisateur =
+                    utilisateurRepository.findByEmail(em, emailNormalise);
 
-        boolean motDePasseCorrect = BCrypt.checkpw(
-                motDePasse,
-                utilisateur.getMotDePasse()
-        );
+            if (utilisateur.isEmpty()) {
+                return Optional.empty();
+            }
 
-        return motDePasseCorrect
-                ? Optional.of(utilisateur)
-                : Optional.empty();
+            Utilisateur compte = utilisateur.get();
+
+            if (!BCrypt.checkpw(motDePasse, compte.getMotDePasse())) {
+                return Optional.empty();
+            }
+
+            return Optional.of(compte);
+        });
     }
 }

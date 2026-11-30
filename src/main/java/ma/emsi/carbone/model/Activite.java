@@ -1,77 +1,52 @@
-
 package ma.emsi.carbone.model;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "activite")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Activite {
 
-    private int idActivite;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_activite")
+    private Integer idActivite;
+
+    @Column(name = "description", nullable = false, length = 255)
     private String description;
+
+    @Column(name = "quantite", nullable = false, precision = 12, scale = 3)
     private BigDecimal quantite;
+
+    @Column(name = "unite", nullable = false, length = 20)
     private String unite;
+
+    @Column(name = "date_activite", nullable = false)
     private LocalDate dateActivite;
+
+    @Column(name = "emissions_co2e", nullable = false, precision = 14, scale = 4)
     private BigDecimal emissionsCo2e;
+
+    @Column(name = "facteur_utilise", nullable = false, precision = 12, scale = 6)
     private BigDecimal facteurUtilise;
-    private int idUtilisateur;
-    private int idCategorie;
-    private int idFacteur;
 
-    public Activite() {}
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_utilisateur", nullable = false)
+    private Utilisateur utilisateur;
 
-    public Activite(int idActivite, String description, BigDecimal quantite,
-                    String unite, LocalDate dateActivite,
-                    BigDecimal emissionsCo2e, BigDecimal facteurUtilise,
-                    int idUtilisateur, int idCategorie, int idFacteur) {
-        this.idActivite = idActivite;
-        this.description = description;
-        this.quantite = quantite;
-        this.unite = unite;
-        this.dateActivite = dateActivite;
-        this.emissionsCo2e = emissionsCo2e;
-        this.facteurUtilise = facteurUtilise;
-        this.idUtilisateur = idUtilisateur;
-        this.idCategorie = idCategorie;
-        this.idFacteur = idFacteur;
-    }
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_categorie", nullable = false)
+    private Categorie categorie;
 
-    public int getIdActivite() { return idActivite; }
-    public void setIdActivite(int idActivite) { this.idActivite = idActivite; }
-
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-
-    public BigDecimal getQuantite() { return quantite; }
-    public void setQuantite(BigDecimal quantite) { this.quantite = quantite; }
-
-    public String getUnite() { return unite; }
-    public void setUnite(String unite) { this.unite = unite; }
-
-    public LocalDate getDateActivite() { return dateActivite; }
-    public void setDateActivite(LocalDate dateActivite) {
-        this.dateActivite = dateActivite;
-    }
-
-    public BigDecimal getEmissionsCo2e() { return emissionsCo2e; }
-    public void setEmissionsCo2e(BigDecimal emissionsCo2e) {
-        this.emissionsCo2e = emissionsCo2e;
-    }
-
-    public BigDecimal getFacteurUtilise() { return facteurUtilise; }
-    public void setFacteurUtilise(BigDecimal facteurUtilise) {
-        this.facteurUtilise = facteurUtilise;
-    }
-
-    public int getIdUtilisateur() { return idUtilisateur; }
-    public void setIdUtilisateur(int idUtilisateur) {
-        this.idUtilisateur = idUtilisateur;
-    }
-
-    public int getIdCategorie() { return idCategorie; }
-    public void setIdCategorie(int idCategorie) {
-        this.idCategorie = idCategorie;
-    }
-
-    public int getIdFacteur() { return idFacteur; }
-    public void setIdFacteur(int idFacteur) { this.idFacteur = idFacteur; }
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_facteur", nullable = false)
+    private FacteurEmission facteurEmission;
 }

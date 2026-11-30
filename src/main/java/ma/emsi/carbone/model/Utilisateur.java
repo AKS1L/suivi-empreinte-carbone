@@ -1,79 +1,44 @@
-
 package ma.emsi.carbone.model;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "utilisateur")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Utilisateur {
 
-    private int idUtilisateur;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_utilisateur")
+    private Integer idUtilisateur;
+
+    @Column(name = "nom", nullable = false, length = 100)
     private String nom;
+
+    @Column(name = "email", nullable = false, length = 150, unique = true)
     private String email;
+
+    @Column(name = "mot_de_passe", nullable = false, length = 255)
     private String motDePasse;
+
+    @Column(name = "date_inscription", nullable = false, updatable = false)
     private LocalDateTime dateInscription;
-    private int idRole;
 
-    // Empty constructor
-    public Utilisateur() {
-    }
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_role", nullable = false)
+    private Role role;
 
-    // Constructor
-    public Utilisateur(int idUtilisateur, String nom, String email,
-                       String motDePasse, LocalDateTime dateInscription,
-                       int idRole) {
-        this.idUtilisateur = idUtilisateur;
-        this.nom = nom;
-        this.email = email;
-        this.motDePasse = motDePasse;
-        this.dateInscription = dateInscription;
-        this.idRole = idRole;
-    }
-
-    // Getters and Setters
-    public int getIdUtilisateur() {
-        return idUtilisateur;
-    }
-
-    public void setIdUtilisateur(int idUtilisateur) {
-        this.idUtilisateur = idUtilisateur;
-    }
-
-    public String getNom() {
-        return nom;
-    }
-
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getMotDePasse() {
-        return motDePasse;
-    }
-
-    public void setMotDePasse(String motDePasse) {
-        this.motDePasse = motDePasse;
-    }
-
-    public LocalDateTime getDateInscription() {
-        return dateInscription;
-    }
-
-    public void setDateInscription(LocalDateTime dateInscription) {
-        this.dateInscription = dateInscription;
-    }
-
-    public int getIdRole() {
-        return idRole;
-    }
-
-    public void setIdRole(int idRole) {
-        this.idRole = idRole;
+    @PrePersist
+    protected void onCreate() {
+        if (dateInscription == null) {
+            dateInscription = LocalDateTime.now();
+        }
     }
 }

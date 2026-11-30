@@ -1,61 +1,46 @@
-
 package ma.emsi.carbone.model;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "objectif")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Objectif {
 
-    private int idObjectif;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_objectif")
+    private Integer idObjectif;
+
+    @Column(name = "titre", nullable = false, length = 150)
     private String titre;
+
+    @Column(name = "valeur_cible", nullable = false, precision = 14, scale = 4)
     private BigDecimal valeurCible;
+
+    @Column(name = "date_debut", nullable = false)
     private LocalDate dateDebut;
+
+    @Column(name = "date_fin", nullable = false)
     private LocalDate dateFin;
-    private StatutObjectif statut;
-    private int idUtilisateur;
 
-    public Objectif() {}
+    @Enumerated(EnumType.STRING)
+    @Column(
+            name = "statut",
+            nullable = false,
+            columnDefinition = "ENUM('EN_COURS','ATTEINT','NON_ATTEINT','ANNULE')"
+    )
+    private StatutObjectif statut = StatutObjectif.EN_COURS;
 
-    public Objectif(int idObjectif, String titre, BigDecimal valeurCible,
-                    LocalDate dateDebut, LocalDate dateFin,
-                    StatutObjectif statut, int idUtilisateur) {
-        this.idObjectif = idObjectif;
-        this.titre = titre;
-        this.valeurCible = valeurCible;
-        this.dateDebut = dateDebut;
-        this.dateFin = dateFin;
-        this.statut = statut;
-        this.idUtilisateur = idUtilisateur;
-    }
-
-    public int getIdObjectif() { return idObjectif; }
-    public void setIdObjectif(int idObjectif) { this.idObjectif = idObjectif; }
-
-    public String getTitre() { return titre; }
-    public void setTitre(String titre) { this.titre = titre; }
-
-    public BigDecimal getValeurCible() { return valeurCible; }
-    public void setValeurCible(BigDecimal valeurCible) {
-        this.valeurCible = valeurCible;
-    }
-
-    public LocalDate getDateDebut() { return dateDebut; }
-    public void setDateDebut(LocalDate dateDebut) {
-        this.dateDebut = dateDebut;
-    }
-
-    public LocalDate getDateFin() { return dateFin; }
-    public void setDateFin(LocalDate dateFin) {
-        this.dateFin = dateFin;
-    }
-
-    public StatutObjectif getStatut() { return statut; }
-    public void setStatut(StatutObjectif statut) {
-        this.statut = statut;
-    }
-
-    public int getIdUtilisateur() { return idUtilisateur; }
-    public void setIdUtilisateur(int idUtilisateur) {
-        this.idUtilisateur = idUtilisateur;
-    }
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_utilisateur", nullable = false)
+    private Utilisateur utilisateur;
 }

@@ -1,4 +1,3 @@
-
 package ma.emsi.carbone.model;
 
 public enum StatutObjectif {

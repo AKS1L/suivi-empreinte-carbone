@@ -58,4 +58,13 @@ public class FacteurEmissionRepository
 
         return count > 0;
     }
+
+    public List<FacteurEmission> findAllAvecCategorie() {
+        return JpaExecutor.execute(em -> em.createQuery(
+                "SELECT f FROM FacteurEmission f " +
+                        "JOIN FETCH f.categorie " +
+                        "ORDER BY f.categorie.nomCategorie, f.nomFacteur",
+                FacteurEmission.class
+        ).getResultList());
+    }
 }

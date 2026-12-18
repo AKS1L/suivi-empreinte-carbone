@@ -84,4 +84,33 @@ public class ActiviteRepository extends GenericRepository<Activite> {
                 .setParameter("fin", fin)
                 .getSingleResult();
     }
+
+    public List<Activite> findByUtilisateurAvecDetails(Integer idUtilisateur) {
+        return JpaExecutor.execute(em -> em.createQuery(
+                        "SELECT a FROM Activite a " +
+                                "JOIN FETCH a.categorie " +
+                                "JOIN FETCH a.facteurEmission " +
+                                "WHERE a.utilisateur.idUtilisateur = :id " +
+                                "ORDER BY a.dateActivite DESC",
+                        Activite.class
+                ).setParameter("id", idUtilisateur)
+                .getResultList());
+    }
+
+    public List<Activite> findByUtilisateurEtPeriodeAvecDetails(
+            Integer idUtilisateur, LocalDate debut, LocalDate fin) {
+
+        return JpaExecutor.execute(em -> em.createQuery(
+                        "SELECT a FROM Activite a " +
+                                "JOIN FETCH a.categorie " +
+                                "JOIN FETCH a.facteurEmission " +
+                                "WHERE a.utilisateur.idUtilisateur = :id " +
+                                "AND a.dateActivite BETWEEN :debut AND :fin " +
+                                "ORDER BY a.dateActivite DESC",
+                        Activite.class
+                ).setParameter("id", idUtilisateur)
+                .setParameter("debut", debut)
+                .setParameter("fin", fin)
+                .getResultList());
+    }
 }

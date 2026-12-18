@@ -6,6 +6,7 @@ import ma.emsi.carbone.model.StatutObjectif;
 import ma.emsi.carbone.model.Utilisateur;
 import ma.emsi.carbone.repository.JpaExecutor;
 import ma.emsi.carbone.repository.ObjectifRepository;
+import java.util.List;
 
 import java.math.BigDecimal;
 
@@ -133,5 +134,9 @@ public class ObjectifService {
                 || objectif.getUtilisateur().getIdUtilisateur() <= 0) {
             throw new ValidationException("Utilisateur invalide.");
         }
+    }
+
+    public List<Objectif> listerObjectifs(int idUtilisateur) {
+        return objectifRepository.findByUtilisateur(idUtilisateur);
     }
 }

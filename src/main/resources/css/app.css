@@ -1,0 +1,513 @@
+/* ============================================================
+   PALETTE NEUTRE (inspirée des captures)
+   Accent = noir : boutons principaux noirs, comme sur l'écran de connexion
+   ============================================================ */
+.root {
+    -fx-font-size: 13px;
+
+    -color-accent-emphasis: #0A0A0A;
+    -color-accent-fg: #0A0A0A;
+    -color-accent-muted: #A3A3A3;
+    -color-accent-subtle: #F5F5F5;
+    -color-fg-on-emphasis: #FFFFFF;
+
+    -color-success-emphasis: #16A34A;
+    -color-success-fg: #15803D;
+    -color-success-subtle: #DCFCE7;
+
+    -color-warning-emphasis: #D97706;
+    -color-warning-fg: #B45309;
+    -color-warning-subtle: #FEF3C7;
+
+    -color-danger-emphasis: #DC2626;
+    -color-danger-fg: #B91C1C;
+    -color-danger-subtle: #FEE2E2;
+
+    -color-bg-default: #FFFFFF;
+    -color-bg-subtle: #FAFAFA;
+    -color-border-default: #E5E5E5;
+    -color-border-muted: #EFEFEF;
+    -color-fg-default: #0A0A0A;
+    -color-fg-muted: #737373;
+    -color-neutral-subtle: #F5F5F5;
+}
+
+/* ============================================================
+   RAYONS ET CONTRÔLES
+   ============================================================ */
+.button {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 7 14 7 14;
+}
+
+.button.accent {
+    -fx-font-weight: 600;
+}
+
+.text-field,
+.password-field,
+.combo-box-base,
+.date-picker {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+/* Champ sans bordure, à l'intérieur d'un conteneur avec icône */
+.bare {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.input-group {
+    -fx-background-color: -color-bg-default;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 0 12 0 12;
+    -fx-min-height: 38;
+}
+
+.field-icon,
+.input-group .ikonli-font-icon {
+    -fx-icon-color: #737373;
+}
+
+/* ============================================================
+   TYPOGRAPHIE
+   ============================================================ */
+.brand {
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-fg-default;
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-default;
+}
+
+.auth-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-default;
+}
+
+.page-subtitle,
+.text-muted {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-fg-default;
+}
+
+.text-bold {
+    -fx-font-weight: 600;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-fg-default;
+}
+
+.kpi-label {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 12px;
+}
+
+.kpi-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-fg-default;
+}
+
+.text-ok     { -fx-text-fill: -color-success-fg; -fx-font-weight: 600; }
+.text-warn   { -fx-text-fill: -color-warning-fg; -fx-font-weight: 600; }
+.text-danger { -fx-text-fill: -color-danger-fg;  -fx-font-weight: 600; }
+
+/* ============================================================
+   CONTENEURS
+   ============================================================ */
+.page {
+    -fx-padding: 28 32 32 32;
+    -fx-background-color: #FFFFFF;
+    -fx-min-width: 0;
+}
+
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E5E5E5;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+}
+
+.toolbar {
+    -fx-padding: 10 14 10 14;
+}
+
+.stats-strip {
+    -fx-padding: 0;
+}
+
+.stat {
+    -fx-padding: 16 20 16 20;
+}
+
+.estimate-box {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 8;
+    -fx-padding: 12 14 12 14;
+}
+
+.estimate-box .kpi-value {
+    -fx-font-size: 18px;
+}
+
+.scroll-pane.flat > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ============================================================
+   CONNEXION / INSCRIPTION
+   ============================================================ */
+.auth-bg {
+    -fx-background-color: #FFFFFF;
+}
+
+.auth-form {
+    -fx-padding: 48 56 48 56;
+    -fx-alignment: center-left;
+}
+
+.auth-art {
+    -fx-background-color: #F4F4F5;
+    -fx-background-radius: 14;
+    -fx-padding: 0;
+}
+
+.art-shape {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 28;
+}
+
+.art-caption {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E5E5E5;
+    -fx-border-radius: 10;
+    -fx-padding: 12 16 12 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #0A0A0A;
+}
+
+.logo-box {
+    -fx-background-color: #0A0A0A;
+    -fx-background-radius: 8;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-max-width: 28;
+    -fx-max-height: 28;
+}
+
+.logo-icon {
+    -fx-icon-color: #FFFFFF;
+}
+
+/* ============================================================
+   BARRE LATÉRALE (blanche, séparée par une bordure)
+   ============================================================ */
+.sidebar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent #E5E5E5 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 16 12 16 12;
+    -fx-min-width: 230;
+    -fx-pref-width: 230;
+}
+
+.nav-section-label {
+    -fx-text-fill: #A3A3A3;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 14 0 6 12;
+}
+
+.nav-item {
+    -fx-alignment: center-left;
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 8;
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #525252;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 10;
+}
+
+.nav-item .ikonli-font-icon {
+    -fx-icon-color: #737373;
+}
+
+.nav-item:hover {
+    -fx-background-color: #F5F5F5;
+    -fx-text-fill: #0A0A0A;
+}
+
+.nav-item:selected {
+    -fx-background-color: #F0F0F0;
+    -fx-text-fill: #0A0A0A;
+    -fx-font-weight: 600;
+}
+
+.nav-item:selected .ikonli-font-icon {
+    -fx-icon-color: #0A0A0A;
+}
+
+.user-card {
+    -fx-background-color: #FAFAFA;
+    -fx-background-radius: 10;
+    -fx-border-color: #EFEFEF;
+    -fx-border-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.avatar {
+    -fx-background-color: #E5E5E5;
+    -fx-background-radius: 16;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+}
+
+.avatar .ikonli-font-icon {
+    -fx-icon-color: #525252;
+}
+
+/* ============================================================
+   TABLEAU DE BORD
+   ============================================================ */
+.stats-strip .separator *.line {
+    -fx-border-color: #E5E5E5;
+}
+
+.objectif-item {
+    -fx-background-color: #FAFAFA;
+    -fx-background-radius: 10;
+    -fx-border-color: #EFEFEF;
+    -fx-border-radius: 10;
+    -fx-padding: 14 16 14 16;
+}
+
+.progress-ok .bar     { -fx-background-color: #0A0A0A; -fx-background-radius: 6; }
+.progress-warn .bar   { -fx-background-color: #D97706; -fx-background-radius: 6; }
+.progress-danger .bar { -fx-background-color: #DC2626; -fx-background-radius: 6; }
+
+/* ============================================================
+   TABLEAUX
+   ============================================================ */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E5E5E5;
+    -fx-border-radius: 10;
+}
+
+.table-view .column-header {
+    -fx-background-color: #FAFAFA;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: 600;
+    -fx-text-fill: #737373;
+    -fx-font-size: 12px;
+}
+
+/* ============================================================
+   SÉPARATEURS
+   ============================================================ */
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-padding: 0 5 0 5;
+    -fx-background-color: transparent;
+}
+
+/* ============================================================
+   AJOUTS : statistiques, unité, dialogues
+   ============================================================ */
+
+/* Bandeau d'indicateurs */
+.stats-strip {
+    -fx-padding: 0;
+}
+
+.stat {
+    -fx-padding: 18 22 18 22;
+    -fx-min-height: 92;
+    -fx-border-color: transparent #E5E5E5 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.stat-last {
+    -fx-border-width: 0;
+}
+
+/* Boîte de l'unité, alignée sur la hauteur des champs */
+.unit-box {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 8;
+    -fx-border-color: #E5E5E5;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 0 12 0 12;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: 34;
+    -fx-alignment: center-left;
+}
+
+.unit-label {
+    -fx-font-weight: 600;
+    -fx-text-fill: #0A0A0A;
+}
+
+/* Boîtes de dialogue */
+.app-dialog {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E5E5E5;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 20 22 16 22;
+    -fx-min-width: 360;
+}
+
+.app-dialog .header-panel {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 10 0;
+}
+
+.app-dialog .header-panel .label {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #0A0A0A;
+}
+
+.app-dialog .content.label {
+    -fx-text-fill: #525252;
+    -fx-font-size: 13px;
+}
+
+.app-dialog .button-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 12 0 0 0;
+}
+
+.dialog-icon {
+    -fx-icon-color: #0A0A0A;
+}
+
+.dialog-icon-danger {
+    -fx-icon-color: #DC2626;
+}
+
+/* ============================================================
+   BARRE DE TITRE DE L'APPLICATION
+   ============================================================ */
+/* ============================================================
+   LIGNE SUPÉRIEURE (simple filet, sans espace)
+   ============================================================ */
+.topline {
+    -fx-background-color: #E5E5E5;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+/* ============================================================
+   INDICATEURS (grille alignée)
+   ============================================================ */
+.stat-grid {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E5E5E5;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 18 0 18 0;
+}
+
+.stat-pad {
+    -fx-padding: 0 22 0 22;
+}
+
+.vsep {
+    -fx-background-color: #E5E5E5;
+    -fx-min-width: 1;
+    -fx-pref-width: 1;
+    -fx-max-width: 1;
+}
+
+/* ============================================================
+   PANNEAU DE FORMULAIRE (bordure fixe pendant le défilement)
+   ============================================================ */
+.form-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E5E5E5;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 0;
+}
+
+.form-panel .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.form-body {
+    -fx-padding: 20;
+}
+
+/* ============================================================
+   EN-TÊTE DES BOÎTES DE DIALOGUE
+   ============================================================ */
+.dialog-header {
+    -fx-padding: 0 0 12 0;
+    -fx-alignment: center-left;
+}
+
+.dialog-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #0A0A0A;
+}
+
+.dialog-close {
+    -fx-padding: 4 6 4 6;
+    -fx-background-radius: 6;
+}
+
+/* Bouton carré (icône seule) */
+.square-button {
+    -fx-min-width: 34;
+    -fx-pref-width: 34;
+    -fx-max-width: 34;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: 34;
+    -fx-padding: 0;
+    -fx-background-radius: 8;
+}

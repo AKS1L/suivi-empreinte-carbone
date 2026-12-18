@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ma.emsi.carbone.controller.ShellController">
+
+    <top>
+        <Region styleClass="topline"/>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="flat" prefWidth="230">
+            <content>
+                <VBox styleClass="sidebar" spacing="4" minHeight="560">
+
+                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="toolbar">
+                        <StackPane styleClass="logo-box">
+                            <FontIcon styleClass="logo-icon" iconLiteral="fth-feather" iconSize="15"/>
+                        </StackPane>
+                        <Label text="Carbone Suivi" styleClass="brand"/>
+                    </HBox>
+
+                    <Label text="Menu" styleClass="nav-section-label"/>
+
+                    <ToggleButton fx:id="btnDashboard" text="Tableau de bord" styleClass="nav-item"
+                                  selected="true" maxWidth="Infinity" onAction="#onDashboard">
+                        <graphic><FontIcon iconLiteral="fth-grid" iconSize="15"/></graphic>
+                    </ToggleButton>
+                    <ToggleButton fx:id="btnActivites" text="Activités" styleClass="nav-item"
+                                  maxWidth="Infinity" onAction="#onActivites">
+                        <graphic><FontIcon iconLiteral="fth-activity" iconSize="15"/></graphic>
+                    </ToggleButton>
+                    <ToggleButton fx:id="btnObjectifs" text="Objectifs" styleClass="nav-item"
+                                  maxWidth="Infinity" onAction="#onObjectifs">
+                        <graphic><FontIcon iconLiteral="fth-target" iconSize="15"/></graphic>
+                    </ToggleButton>
+                    <ToggleButton fx:id="btnRapports" text="Rapports" styleClass="nav-item"
+                                  maxWidth="Infinity" onAction="#onRapports">
+                        <graphic><FontIcon iconLiteral="fth-file-text" iconSize="15"/></graphic>
+                    </ToggleButton>
+                    <ToggleButton fx:id="btnReferentiel" text="Référentiel" styleClass="nav-item"
+                                  maxWidth="Infinity" visible="false" managed="false" onAction="#onReferentiel">
+                        <graphic><FontIcon iconLiteral="fth-database" iconSize="15"/></graphic>
+                    </ToggleButton>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <Button text="Déconnexion" maxWidth="Infinity" onAction="#onDeconnexion">
+                        <graphic><FontIcon iconLiteral="fth-log-out" iconSize="14"/></graphic>
+                    </Button>
+
+                    <HBox styleClass="user-card" alignment="CENTER_LEFT" spacing="10">
+                        <StackPane styleClass="avatar">
+                            <FontIcon iconLiteral="fth-user" iconSize="14"/>
+                        </StackPane>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblNom" styleClass="text-bold" wrapText="true"/>
+                            <Label fx:id="lblRole" styleClass="text-muted"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <StackPane fx:id="zoneContenu" style="-fx-background-color: #FFFFFF;"/>
+    </center>
+</BorderPane>

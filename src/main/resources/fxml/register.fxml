@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<?import ma.emsi.carbone.ui.AuthIllustration?>
+<?import javafx.geometry.Insets?>
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ma.emsi.carbone.controller.RegisterController"
+            fitToWidth="true" fitToHeight="true" styleClass="flat">
+
+    <content>
+        <HBox styleClass="auth-bg" minHeight="680">
+
+            <VBox styleClass="auth-form" prefWidth="480" minWidth="360" spacing="20">
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <StackPane styleClass="logo-box">
+                        <FontIcon styleClass="logo-icon" iconLiteral="fth-feather" iconSize="15"/>
+                    </StackPane>
+                    <Label text="Carbone Suivi" styleClass="brand"/>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Créer un compte" styleClass="auth-title"/>
+                    <Label text="Le mot de passe doit contenir au moins 8 caractères." styleClass="text-muted" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Nom complet" styleClass="field-label"/>
+                    <HBox styleClass="input-group" alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="fth-user" iconSize="14"/>
+                        <TextField fx:id="txtNom" styleClass="bare" promptText="Prénom Nom" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Email" styleClass="field-label"/>
+                    <HBox styleClass="input-group" alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="fth-mail" iconSize="14"/>
+                        <TextField fx:id="txtEmail" styleClass="bare" promptText="vous@exemple.com" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Mot de passe" styleClass="field-label"/>
+                    <HBox styleClass="input-group" alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="fth-lock" iconSize="14"/>
+                        <PasswordField fx:id="txtMotDePasse" styleClass="bare" promptText="••••••••" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Confirmation" styleClass="field-label"/>
+                    <HBox styleClass="input-group" alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="fth-check-square" iconSize="14"/>
+                        <PasswordField fx:id="txtConfirmation" styleClass="bare" promptText="••••••••"
+                                       HBox.hgrow="ALWAYS" onAction="#onInscrire"/>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="lblErreur" styleClass="text-danger" wrapText="true"/>
+
+                <Button text="Créer mon compte" styleClass="accent" maxWidth="Infinity" onAction="#onInscrire"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="4">
+                    <Label text="Déjà inscrit ?" styleClass="text-muted"/>
+                    <Hyperlink text="Retour à la connexion" onAction="#onRetour"/>
+                </HBox>
+            </VBox>
+
+            <AuthIllustration HBox.hgrow="ALWAYS">
+                <Label text="Commencez votre suivi aujourd'hui."
+                       styleClass="art-caption" wrapText="true" maxWidth="340"
+                       StackPane.alignment="BOTTOM_LEFT">
+                    <StackPane.margin>
+                        <Insets bottom="24" left="24"/>
+                    </StackPane.margin>
+                </Label>
+            </AuthIllustration>
+        </HBox>
+    </content>
+</ScrollPane>

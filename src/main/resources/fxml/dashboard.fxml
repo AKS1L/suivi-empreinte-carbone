@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ma.emsi.carbone.controller.DashboardController"
+            fitToWidth="true" styleClass="flat">
+
+    <content>
+        <VBox spacing="22" styleClass="page" minHeight="600">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Tableau de bord" styleClass="page-title"/>
+                    <Label text="Vue d'ensemble de votre empreinte carbone" styleClass="page-subtitle"/>
+                </VBox>
+                <ComboBox fx:id="cmbPeriode" prefWidth="180"/>
+                <Button text="Actualiser" onAction="#onActualiser">
+                    <graphic><FontIcon iconLiteral="fth-refresh-cw" iconSize="13"/></graphic>
+                </Button>
+            </HBox>
+
+            <!-- Indicateurs : libellés en ligne 0, valeurs en ligne 1, filets verticaux entre eux -->
+            <GridPane styleClass="stat-grid" hgap="0" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="1" prefWidth="1" maxWidth="1" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="1" prefWidth="1" maxWidth="1" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="1" prefWidth="1" maxWidth="1" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints vgrow="NEVER"/>
+                    <RowConstraints vgrow="NEVER"/>
+                </rowConstraints>
+
+                <Label text="Total émissions" styleClass="kpi-label, stat-pad"
+                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="lblTotal" styleClass="kpi-value, stat-pad"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                <Region styleClass="vsep" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.rowSpan="2"/>
+
+                <Label text="Moyenne journalière" styleClass="kpi-label, stat-pad"
+                       GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <Label fx:id="lblMoyenne" styleClass="kpi-value, stat-pad"
+                       GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                <Region styleClass="vsep" GridPane.columnIndex="3" GridPane.rowIndex="0" GridPane.rowSpan="2"/>
+
+                <Label text="Activités" styleClass="kpi-label, stat-pad"
+                       GridPane.columnIndex="4" GridPane.rowIndex="0"/>
+                <Label fx:id="lblNombre" styleClass="kpi-value, stat-pad"
+                       GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+
+                <Region styleClass="vsep" GridPane.columnIndex="5" GridPane.rowIndex="0" GridPane.rowSpan="2"/>
+
+                <Label text="Catégorie dominante" styleClass="kpi-label, stat-pad"
+                       GridPane.columnIndex="6" GridPane.rowIndex="0"/>
+                <Label fx:id="lblDominante" styleClass="kpi-value, stat-pad"
+                       GridPane.columnIndex="6" GridPane.rowIndex="1"/>
+            </GridPane>
+
+            <!-- Graphiques -->
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox styleClass="card" spacing="12" maxWidth="Infinity"
+                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Répartition par catégorie" styleClass="section-title"/>
+                    <PieChart fx:id="pieCategories" legendSide="RIGHT" labelsVisible="false"
+                              prefHeight="300" minHeight="240" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox styleClass="card" spacing="12" maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Évolution journalière" styleClass="section-title"/>
+                    <LineChart fx:id="lineJournalier" legendVisible="false" createSymbols="true"
+                               prefHeight="300" minHeight="240" maxWidth="Infinity">
+                        <xAxis><CategoryAxis label="Jour"/></xAxis>
+                        <yAxis><NumberAxis label="kg CO₂e"/></yAxis>
+                    </LineChart>
+                </VBox>
+            </GridPane>
+
+            <!-- Objectifs -->
+            <VBox styleClass="card" spacing="14">
+                <Label text="Progression des objectifs" styleClass="section-title"/>
+                <Label fx:id="lblAucunObjectif" text="Aucun objectif actif." styleClass="text-muted"/>
+                <VBox fx:id="vboxObjectifs" spacing="12"/>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

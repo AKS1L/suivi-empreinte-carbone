@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.emsi.carbone.controller.ReferentielController"
+      spacing="18" styleClass="page">
+
+    <VBox spacing="2">
+        <Label text="Référentiel des facteurs d'émission" styleClass="page-title"/>
+        <Label text="Espace réservé à l'administrateur" styleClass="page-subtitle"/>
+    </VBox>
+
+    <SplitPane dividerPositions="0.62" VBox.vgrow="ALWAYS" minHeight="300">
+
+        <TableView fx:id="table" styleClass="striped" minWidth="320" minHeight="200">
+            <columns>
+                <TableColumn fx:id="colNom" text="Facteur" minWidth="130"/>
+                <TableColumn fx:id="colCategorie" text="Catégorie" minWidth="100"/>
+                <TableColumn fx:id="colUnite" text="Unité" minWidth="60"/>
+                <TableColumn fx:id="colValeur" text="Valeur" minWidth="90"/>
+                <TableColumn fx:id="colSource" text="Source" minWidth="120"/>
+            </columns>
+        </TableView>
+
+        <VBox fx:id="panneauFormulaire" styleClass="form-panel" minWidth="300">
+            <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="flat" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox styleClass="form-body" spacing="14">
+                        <Label text="Facteur d'émission" styleClass="section-title"/>
+
+                        <VBox spacing="6">
+                            <Label text="Nom" styleClass="field-label"/>
+                            <TextField fx:id="txtNom"/>
+                        </VBox>
+
+                        <VBox spacing="6">
+                            <Label text="Catégorie" styleClass="field-label"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <StackPane HBox.hgrow="ALWAYS">
+                                    <ComboBox fx:id="cmbCategorie" maxWidth="Infinity"/>
+                                    <TextField fx:id="txtNouvelleCategorie" promptText="Nom de la catégorie"
+                                               visible="false" managed="false" onAction="#onValiderCategorie"/>
+                                </StackPane>
+                                <Button fx:id="btnNouvelleCategorie" styleClass="square-button"
+                                        onAction="#onNouvelleCategorie">
+                                    <tooltip><Tooltip text="Nouvelle catégorie"/></tooltip>
+                                    <graphic><FontIcon iconLiteral="fth-plus" iconSize="14"/></graphic>
+                                </Button>
+                                <Button fx:id="btnAnnulerCategorie" styleClass="square-button"
+                                        visible="false" managed="false" onAction="#onAnnulerCategorie">
+                                    <tooltip><Tooltip text="Annuler"/></tooltip>
+                                    <graphic><FontIcon iconLiteral="fth-x" iconSize="14"/></graphic>
+                                </Button>
+                                <Button fx:id="btnValiderCategorie" styleClass="square-button, accent"
+                                        visible="false" managed="false" onAction="#onValiderCategorie">
+                                    <tooltip><Tooltip text="Ajouter la catégorie"/></tooltip>
+                                    <graphic><FontIcon iconLiteral="fth-check" iconSize="14"/></graphic>
+                                </Button>
+                            </HBox>
+                        </VBox>
+
+                        <HBox spacing="12">
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="Unité" styleClass="field-label"/>
+                                <TextField fx:id="txtUnite" promptText="km, kWh, kg"/>
+                            </VBox>
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="Valeur (kg CO₂e / unité)" styleClass="field-label"/>
+                                <TextField fx:id="txtValeur" promptText="0.192"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="6">
+                            <Label text="Source" styleClass="field-label"/>
+                            <TextField fx:id="txtSource"/>
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS"/>
+
+                        <HBox spacing="8">
+                            <Button fx:id="btnAjouter" text="Ajouter" styleClass="accent"
+                                    maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onAjouter"/>
+                            <Button fx:id="btnModifier" text="Modifier" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                    visible="false" managed="false" onAction="#onModifier"/>
+                            <Button fx:id="btnSupprimer" text="Supprimer" styleClass="danger"
+                                    maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                    visible="false" managed="false" onAction="#onSupprimer"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </SplitPane>
+</VBox>

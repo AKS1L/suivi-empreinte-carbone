@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import ma.emsi.carbone.ui.AuthIllustration?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ma.emsi.carbone.controller.LoginController"
+            fitToWidth="true" fitToHeight="true" styleClass="flat">
+
+    <content>
+        <HBox styleClass="auth-bg" minHeight="580">
+
+            <!-- Formulaire -->
+            <VBox styleClass="auth-form" prefWidth="480" minWidth="360" spacing="22">
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <StackPane styleClass="logo-box">
+                        <FontIcon styleClass="logo-icon" iconLiteral="fth-feather" iconSize="15"/>
+                    </StackPane>
+                    <Label text="Carbone Suivi" styleClass="brand"/>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Connexion" styleClass="auth-title"/>
+                    <Label text="Bon retour. Reprenez là où vous vous êtes arrêté." styleClass="text-muted" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Email" styleClass="field-label"/>
+                    <HBox styleClass="input-group" alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="fth-mail" iconSize="14"/>
+                        <TextField fx:id="txtEmail" styleClass="bare" promptText="vous@exemple.com" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Mot de passe" styleClass="field-label"/>
+                    <HBox styleClass="input-group" alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="fth-lock" iconSize="14"/>
+                        <PasswordField fx:id="txtMotDePasse" styleClass="bare" promptText="••••••••"
+                                       HBox.hgrow="ALWAYS" onAction="#onConnexion"/>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="lblErreur" styleClass="text-danger" wrapText="true"/>
+
+                <Button fx:id="btnConnexion" text="Se connecter" styleClass="accent"
+                        maxWidth="Infinity" onAction="#onConnexion"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="4">
+                    <Label text="Pas encore de compte ?" styleClass="text-muted"/>
+                    <Hyperlink text="Créer un compte" onAction="#onInscription"/>
+                </HBox>
+            </VBox>
+
+            <!-- Panneau visuel -->
+            <AuthIllustration HBox.hgrow="ALWAYS">
+                <Label text="Suivez vos émissions de CO₂e, simplement."
+                       styleClass="art-caption" wrapText="true" maxWidth="340"
+                       StackPane.alignment="BOTTOM_LEFT">
+                    <StackPane.margin>
+                        <Insets bottom="24" left="24"/>
+                    </StackPane.margin>
+                </Label>
+            </AuthIllustration>
+        </HBox>
+    </content>
+</ScrollPane>

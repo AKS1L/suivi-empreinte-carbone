@@ -12,6 +12,7 @@ import ma.emsi.carbone.repository.JpaExecutor;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public class ActiviteService {
 
@@ -23,6 +24,10 @@ public class ActiviteService {
         this.activiteRepository = new ActiviteRepository();
         this.facteurEmissionRepository = new FacteurEmissionRepository();
         this.calculateurEmission = new CalculateurEmission();
+    }
+
+    public List<Activite> listerActivites(int idUtilisateur) {
+        return activiteRepository.findByUtilisateurAvecDetails(idUtilisateur);
     }
 
     public Activite ajouterActivite(Activite activite) {

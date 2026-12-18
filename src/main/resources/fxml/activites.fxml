@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import atlantafx.base.controls.CustomTextField?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.emsi.carbone.controller.ActivitesController"
+      spacing="16" styleClass="page">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="Activités" styleClass="page-title"/>
+            <Label text="Saisissez vos activités et suivez leurs émissions" styleClass="page-subtitle"/>
+        </VBox>
+        <Button text="Exporter CSV" onAction="#onExporter">
+            <graphic><FontIcon iconLiteral="fth-download" iconSize="13"/></graphic>
+        </Button>
+    </HBox>
+
+    <!-- Barre de filtres : la recherche prend toute la largeur disponible -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card toolbar">
+        <CustomTextField fx:id="txtRecherche" promptText="Rechercher une activité..."
+                         HBox.hgrow="ALWAYS" maxWidth="Infinity" minWidth="180"/>
+        <ComboBox fx:id="cmbCategorieFiltre" prefWidth="200"/>
+        <DatePicker fx:id="dpDebutFiltre" promptText="Du" prefWidth="150"/>
+        <DatePicker fx:id="dpFinFiltre" promptText="Au" prefWidth="150"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.64" VBox.vgrow="ALWAYS" minHeight="300">
+
+        <VBox spacing="10" minWidth="320">
+            <TableView fx:id="table" styleClass="striped" VBox.vgrow="ALWAYS" minHeight="200">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date" minWidth="90"/>
+                    <TableColumn fx:id="colDescription" text="Description" minWidth="140"/>
+                    <TableColumn fx:id="colCategorie" text="Catégorie" minWidth="100"/>
+                    <TableColumn fx:id="colQuantite" text="Quantité" minWidth="90"/>
+                    <TableColumn fx:id="colEmissions" text="Émissions" minWidth="130"/>
+                </columns>
+                <placeholder>
+                    <Label text="Aucune activité pour ces filtres." styleClass="text-muted"/>
+                </placeholder>
+            </TableView>
+            <Label fx:id="lblCompteur" styleClass="text-muted"/>
+        </VBox>
+
+        <!-- Conteneur avec bordure : la bordure reste visible pendant le défilement -->
+        <VBox fx:id="panneauFormulaire" styleClass="form-panel" minWidth="300">
+            <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="flat" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox styleClass="form-body" spacing="14">
+                        <Label text="Nouvelle saisie" styleClass="section-title"/>
+
+                        <VBox spacing="6">
+                            <Label text="Description" styleClass="field-label"/>
+                            <TextField fx:id="txtDescription" promptText="Ex : Trajet domicile-travail"/>
+                        </VBox>
+
+                        <VBox spacing="6">
+                            <Label text="Catégorie" styleClass="field-label"/>
+                            <ComboBox fx:id="cmbCategorie" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <VBox spacing="6">
+                            <Label text="Facteur d'émission" styleClass="field-label"/>
+                            <ComboBox fx:id="cmbFacteur" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <HBox spacing="12" alignment="BOTTOM_LEFT">
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="Quantité" styleClass="field-label"/>
+                                <TextField fx:id="txtQuantite" promptText="0.0" prefHeight="34"/>
+                            </VBox>
+                            <VBox spacing="6" minWidth="110" prefWidth="110">
+                                <Label text="Unité" styleClass="field-label"/>
+                                <HBox styleClass="unit-box" alignment="CENTER_LEFT">
+                                    <Label fx:id="lblUnite" text="—" styleClass="unit-label"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="6">
+                            <Label text="Date" styleClass="field-label"/>
+                            <DatePicker fx:id="dpFormDate" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <VBox styleClass="estimate-box" spacing="2">
+                            <Label text="Estimation des émissions" styleClass="kpi-label"/>
+                            <Label fx:id="lblEstimation" text="—" styleClass="kpi-value" wrapText="true"/>
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS"/>
+
+                        <HBox spacing="8">
+                            <Button fx:id="btnAjouter" text="Ajouter" styleClass="accent"
+                                    maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onAjouter"/>
+                            <Button fx:id="btnModifier" text="Modifier" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                    visible="false" managed="false" onAction="#onModifier"/>
+                            <Button fx:id="btnSupprimer" text="Supprimer" styleClass="danger"
+                                    maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                    visible="false" managed="false" onAction="#onSupprimer"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </SplitPane>
+</VBox>

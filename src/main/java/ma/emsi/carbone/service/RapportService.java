@@ -10,6 +10,7 @@ import ma.emsi.carbone.repository.RapportRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.util.List;
 
 public class RapportService {
 
@@ -19,6 +20,10 @@ public class RapportService {
     public RapportService() {
         this.activiteRepository = new ActiviteRepository();
         this.rapportRepository = new RapportRepository();
+    }
+
+    public List<Rapport> listerRapports(int idUtilisateur) {
+        return rapportRepository.findByUtilisateur(idUtilisateur);
     }
 
     public Rapport genererRapport(

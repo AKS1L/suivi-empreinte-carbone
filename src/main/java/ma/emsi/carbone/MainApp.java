@@ -1,27 +1,32 @@
 package ma.emsi.carbone;
 
+import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import ma.emsi.carbone.config.JpaUtil;
+import ma.emsi.carbone.util.Navigator;
 
 public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
 
-        Label title = new Label("Suivi d'empreinte carbone");
+        stage.setMinWidth(760);
+        stage.setMinHeight(600);
 
-        StackPane root = new StackPane(title);
-
-        Scene scene = new Scene(root, 1000, 650);
-
-        stage.setTitle("Suivi d'empreinte carbone");
-        stage.setScene(scene);
-        stage.setMinWidth(800);
-        stage.setMinHeight(550);
+        Navigator.init(stage);
+        // Initialise Hibernate en arrière-plan : le premier clic sur « Se connecter » ne bloque plus l'interface
+        Thread prechauffage = new Thread(JpaUtil::getEntityManagerFactory, "jpa-init");
+        prechauffage.setDaemon(true);
+        prechauffage.start();
+        Navigator.afficherLogin();
         stage.show();
+    }
+
+    @Override
+    public void stop() {
+        JpaUtil.close();
     }
 
     public static void main(String[] args) {

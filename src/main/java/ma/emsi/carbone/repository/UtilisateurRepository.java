@@ -18,7 +18,8 @@ public class UtilisateurRepository extends GenericRepository<Utilisateur> {
 
     public Optional<Utilisateur> findByEmail(EntityManager em, String email) {
         return em.createQuery(
-                        "SELECT u FROM Utilisateur u WHERE u.email = :email",
+                        "SELECT u FROM Utilisateur u JOIN FETCH u.role " +
+                                "WHERE u.email = :email",
                         Utilisateur.class
                 ).setParameter("email", email)
                 .getResultStream()

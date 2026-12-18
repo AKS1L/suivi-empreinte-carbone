@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.emsi.carbone.controller.RapportsController"
+      spacing="18" styleClass="page">
+
+    <VBox spacing="2">
+        <Label text="Rapports" styleClass="page-title"/>
+        <Label text="Générez un bilan de vos émissions sur une période" styleClass="page-subtitle"/>
+    </VBox>
+
+    <FlowPane hgap="10" vgap="10" alignment="CENTER_LEFT" styleClass="card toolbar">
+        <Label text="Du" styleClass="text-bold"/>
+        <DatePicker fx:id="dpDebut" prefWidth="170"/>
+        <Label text="Au" styleClass="text-bold"/>
+        <DatePicker fx:id="dpFin" prefWidth="170"/>
+        <Button text="Générer le rapport" styleClass="accent" onAction="#onGenerer">
+            <graphic><FontIcon iconLiteral="fth-file-text" iconSize="13"/></graphic>
+        </Button>
+    </FlowPane>
+
+    <TableView fx:id="table" styleClass="striped" VBox.vgrow="ALWAYS" minHeight="200">
+        <columns>
+            <TableColumn fx:id="colPeriode" text="Période" minWidth="180"/>
+            <TableColumn fx:id="colTotal" text="Total émissions" minWidth="140"/>
+            <TableColumn fx:id="colDate" text="Généré le" minWidth="140"/>
+        </columns>
+        <placeholder>
+            <Label text="Aucun rapport généré pour le moment." styleClass="text-muted"/>
+        </placeholder>
+    </TableView>
+</VBox>

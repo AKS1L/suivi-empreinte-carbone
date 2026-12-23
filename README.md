@@ -18,7 +18,7 @@ L'application calcule les émissions de CO₂ équivalent (CO₂e), permet de d�
 - **JavaFX 21** — Interface graphique
 - **Maven** — Gestion du projet et des dépendances
 - **MySQL** — Système de gestion de base de données
-- **JDBC** — Accès aux données
+- **JPA** — Accès aux données
 - **JUnit 5** — Tests unitaires
 - **BCrypt** — Sécurisation des mots de passe
 
